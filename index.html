@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>King Chicken Labs</title>
-<meta name="description" content="King Chicken Labs makes small daily games: 12 Yards, a football trivia penalty shootout, and Cross the Roadle, a chicken-crossing logic puzzle.">
+<meta name="description" content="King Chicken Labs makes small daily games: Tactiball, chess meets soccer (in beta), and 12 Yards, a football trivia penalty shootout.">
 <meta property="og:title" content="King Chicken Labs">
 <meta property="og:description" content="Small daily games. One go a day.">
 <meta property="og:image" content="media/King_Chicken.png">
@@ -61,6 +61,10 @@ h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.02;
 /* games */
 .game{padding:clamp(72px,10vw,128px) 0;border-top:3px solid var(--deep);background:var(--ink)}
 .game:nth-of-type(odd){background:var(--panel)}
+.game.feature{border-top-color:var(--gold)}
+.game.feature .wrap{grid-template-columns:.75fr 1.25fr}
+.game.feature h2{font-size:clamp(2.8rem,6vw,5rem)}
+.beta{display:inline-block;margin-left:8px;padding:2px 10px;font:700 .9rem "Pixelify Sans",monospace;color:var(--deep);background:var(--gold);vertical-align:middle}
 .game .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:center}
 .game.flip .wrap{grid-template-columns:1.2fr .8fr}
 .game.flip .copy{order:2}
@@ -71,6 +75,7 @@ h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.02;
 .game li{padding-left:22px;position:relative}
 .game li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--red)}
 .screen{border:4px solid var(--deep);box-shadow:8px 8px 0 var(--deep);background:var(--deep);aspect-ratio:16/10;overflow:hidden}
+.feature .screen{aspect-ratio:1306/764}
 .screen video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .screen:hover video{transform:scale(1.02)}
 
@@ -90,6 +95,7 @@ h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.02;
   .hero p.lede{font-size:1.125rem}
   .screen{box-shadow:5px 5px 0 var(--deep)}
   .game.flip .copy{order:0}
+  .game.feature .wrap{grid-template-columns:1fr}
   .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
@@ -113,17 +119,40 @@ h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.02;
     <div class="wrap">
       <div>
         <h1>King Chicken <span>Labs</span></h1>
-        <p class="lede">We make small daily games. Everyone gets the same puzzle each day, and one go at it.</p>
+        <p class="lede">We make small games for football fans. Chess meets soccer in Tactiball, and 12 Yards is a daily trivia penalty shootout.</p>
         <div class="actions">
-          <a class="btn" href="https://12yards.today/" target="_blank" rel="noopener">Play 12 Yards</a>
-          <a class="btn ghost" href="https://crosstheroadle.com/" target="_blank" rel="noopener">Play Cross the Roadle</a>
+          <a class="btn" href="https://tactitester.up.railway.app/beta" target="_blank" rel="noopener">Play Tactiball beta</a>
+          <a class="btn ghost" href="https://12yards.today/" target="_blank" rel="noopener">Play 12 Yards</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="game" id="12-yards">
+  <section class="game feature" id="tactiball">
     <div class="wrap">
+      <div class="copy">
+        <h2>Tactiball</h2>
+        <p class="tag">Chess meets soccer <span class="beta">Beta</span></p>
+        <p>You and your opponent plan every move at the same time, then watch the turn play out. Outthink them, get the ball into their box and take the shot.</p>
+        <ul>
+          <li>Both teams plan each turn in secret</li>
+          <li>Shots end in a duel: the shooter picks a corner, the keeper picks a dive</li>
+          <li>Most goals after 30 turns wins</li>
+          <li>The beta plays against a bot. Playing a friend is coming soon</li>
+        </ul>
+        <div class="actions"><a class="btn" href="https://tactitester.up.railway.app/beta" target="_blank" rel="noopener">Play the beta</a></div>
+      </div>
+      <div class="screen">
+        <video src="media/tactiball.mp4" muted loop playsinline preload="metadata" data-lazy aria-label="Tactiball gameplay: two teams moving across a pitch shown with a pitch-control heatmap"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="game flip" id="12-yards">
+    <div class="wrap">
+      <div class="screen">
+        <video src="media/12yards.mp4" muted loop playsinline preload="metadata" data-lazy aria-label="12 Yards gameplay: a pixel-art penalty kick after a trivia answer"></video>
+      </div>
       <div class="copy">
         <h2>12 Yards</h2>
         <p class="tag">Daily football trivia</p>
@@ -134,28 +163,6 @@ h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.02;
           <li>No account. Your device keeps your score</li>
         </ul>
         <div class="actions"><a class="btn" href="https://12yards.today/" target="_blank" rel="noopener">Play 12 Yards</a></div>
-      </div>
-      <div class="screen">
-        <video src="media/12yards.mp4" muted loop playsinline preload="metadata" data-lazy aria-label="12 Yards gameplay: a pixel-art penalty kick after a trivia answer"></video>
-      </div>
-    </div>
-  </section>
-
-  <section class="game flip" id="cross-the-roadle">
-    <div class="wrap">
-      <div class="screen">
-        <video src="media/crosstheroadle.mp4" muted loop playsinline preload="metadata" data-lazy aria-label="Cross the Roadle gameplay: a chicken crossing lanes of traffic"></video>
-      </div>
-      <div class="copy">
-        <h2>Cross the Roadle</h2>
-        <p class="tag">Daily logic puzzle</p>
-        <p>Guide a chicken across five lanes. Each lane is a different timed puzzle, and a wrong answer knocks you back one lane.</p>
-        <ul>
-          <li>Trace ladders, find the egg, weigh the blocks and more</li>
-          <li>Fewest guesses wins, then fastest thinking</li>
-          <li>Daily and all-time leaderboards</li>
-        </ul>
-        <div class="actions"><a class="btn" href="https://crosstheroadle.com/" target="_blank" rel="noopener">Play Cross the Roadle</a></div>
       </div>
     </div>
   </section>
